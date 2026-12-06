@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#172554">
+<title>Kendi Kütüphanem</title>
+<style>
+:root{--navy:#172554;--blue:#3156a5;--ink:#20283b;--muted:#697386;--bg:#f4f6fb;--card:#fff;--line:#e5e9f2;--gold:#e7b75b;--green:#247a55;--shadow:0 10px 30px rgba(26,42,79,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:10px 15px;background:var(--navy);color:white;font-weight:650}button.secondary{background:#edf1fa;color:var(--navy);border:1px solid #dce3f1}button:disabled{opacity:.55;cursor:not-allowed}input,textarea,select{width:100%;padding:11px 12px;border:1px solid #dce2ed;border-radius:10px;background:white;color:var(--ink);outline:none}input:focus,textarea:focus,select:focus{border-color:#6686cf;box-shadow:0 0 0 3px #3156a51a}textarea{min-height:105px;resize:vertical}label{display:block;font-weight:650;font-size:13px;margin:12px 0 6px}.hidden{display:none!important}.muted{color:var(--muted)}.small{font-size:12px}.wrap{max-width:1180px;margin:auto;padding:22px}.top{background:linear-gradient(120deg,#172554,#294b91);color:white;padding:24px 0}.topin{max-width:1180px;margin:auto;padding:0 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:14px;background:#ffffff1c;display:grid;place-items:center;font-size:25px}.brand h1{font-size:22px;margin:0}.brand p{margin:2px 0 0;color:#d8e2ff;font-size:12px}.top button{background:#ffffff1b;border:1px solid #ffffff45}.layout{display:grid;grid-template-columns:230px 1fr;gap:22px;margin-top:22px}.side,.panel,.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}.side{padding:14px;height:max-content;position:sticky;top:16px}.navbtn{width:100%;display:flex;align-items:center;gap:10px;text-align:left;background:transparent;color:#46516a;margin:3px 0;padding:11px 12px}.navbtn.active{background:#edf2ff;color:var(--navy)}.navbtn span:first-child{width:22px}.content{min-width:0}.welcome{margin-bottom:18px}.welcome h2{margin:0 0 4px;font-size:25px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}.stat{padding:16px}.stat strong{font-size:25px;display:block;color:var(--navy)}.stat span{font-size:12px;color:var(--muted)}.panel{padding:20px;margin-bottom:16px}.panel h3{margin:0 0 14px;font-size:18px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.full{grid-column:1/-1}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.booklist{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:13px}.book{border:1px solid var(--line);border-radius:13px;padding:15px;background:#fff;cursor:pointer;transition:.15s}.book:hover{transform:translateY(-2px);box-shadow:var(--shadow)}.book h4{margin:8px 0 3px;font-size:16px}.cover{height:75px;border-radius:10px;background:linear-gradient(135deg,#e8edfa,#f8ecd5);display:flex;align-items:center;justify-content:center;font-size:30px}.tag{display:inline-block;border-radius:20px;padding:4px 9px;background:#eef2fb;color:#344b7c;font-size:11px;margin:3px 3px 0 0}.progress{height:7px;background:#edf0f5;border-radius:9px;overflow:hidden;margin:10px 0}.progress i{display:block;height:100%;background:#5478c3}.noteitem{padding:13px 0;border-bottom:1px solid var(--line)}.noteitem:last-child{border:0}.noteitem h4{margin:0 0 4px}.notice{padding:12px 14px;border-radius:11px;background:#fff8e8;border:1px solid #f2dfb2;color:#765a21;font-size:13px;margin:14px 0}.success{color:var(--green);font-size:13px;margin-top:8px}.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed #ccd4e2;border-radius:12px}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}.toolbar input{max-width:300px}.auth{max-width:430px;margin:7vh auto;padding:28px}.auth h2{margin:0 0 5px}.tabs{display:flex;gap:8px;margin:18px 0}.tabs button{flex:1}.tabs .selected{background:var(--navy);color:white}.tabs button:not(.selected){background:#edf1fa;color:var(--navy)}.footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}.pill{font-size:11px;color:#3156a5;background:#edf2ff;padding:4px 8px;border-radius:20px}
+@media(max-width:760px){.wrap{padding:14px}.topin{padding:0 14px}.layout{grid-template-columns:1fr}.side{position:static;display:flex;overflow:auto;gap:4px;padding:8px}.navbtn{white-space:nowrap;width:auto;margin:0}.navbtn span:last-child{display:none}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:21px}.grid2,.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.panel{padding:15px}.brand h1{font-size:19px}}
+</style>
+</head>
+<body>
+<div id="authView" class="wrap">
+  <div class="panel auth">
+    <div class="brand"><div class="logo">📚</div><div><h1>Kendi Kütüphanem</h1><p class="muted">Kişisel okuma ve düşünce arşivin</p></div></div>
+    <div class="notice">Bu sürüm bilgilerini yalnızca bu tarayıcıda saklar. İlk kullanımda bir hesap oluştur. Verilerini kaybetmemek için düzenli yedek al.</div>
+    <div class="tabs"><button id="loginTab" class="selected" type="button">Giriş yap</button><button id="registerTab" type="button">Kayıt ol</button></div>
+    <form id="authForm">
+      <div id="nameField" class="hidden"><label>Adın</label><input id="displayName" autocomplete="name" placeholder="Adını yaz"></div>
+      <label>Kullanıcı adı</label><input id="username" required autocomplete="username" placeholder="Örn. gokhan">
+      <label>Şifre</label><input id="password" type="password" required minlength="4" autocomplete="current-password" placeholder="En az 4 karakter">
+      <button id="authSubmit" style="width:100%;margin-top:18px" type="submit">Giriş yap</button>
+      <p id="authMessage" class="success" aria-live="polite"></p>
+    </form>
+  </div>
+</div>
+<div id="appView" class="hidden">
+  <header class="top"><div class="topin">
+    <div class="brand"><div class="logo">📚</div><div><h1>Kendi Kütüphanem</h1><p>Oku • Düşün • Kaydet • Geliş</p></div></div>
+    <div style="display:flex;align-items:center;gap:10px"><span id="userLabel" class="small"></span><button id="logoutBtn">Çıkış</button></div>
+  </div></header>
+  <div class="wrap">
+    <div class="layout">
+      <aside class="side">
+        <button class="navbtn active" data-page="dashboard"><span>🏠</span><span>Genel Bakış</span></button>
+        <button class="navbtn" data-page="books"><span>📖</span><span>Kitaplığım</span></button>
+        <button class="navbtn" data-page="notes"><span>💡</span><span>Notlarım</span></button>
+        <button class="navbtn" data-page="add"><span>➕</span><span>Kitap Ekle</span></button>
+        <button class="navbtn" data-page="backup"><span>🛡️</span><span>Yedekleme</span></button>
+      </aside>
+      <main class="content">
+        <section id="page-dashboard" class="page">
+          <div class="welcome"><h2 id="hello">Merhaba!</h2><div class="muted">Kütüphanene hoş geldin. Bugün yeni bir fikir keşfetmeye ne dersin?</div></div>
+          <div class="stats">
+            <div class="stat"><strong id="bookCount">0</strong><span>Kütüphanemdeki kitap</span></div>
+            <div class="stat"><strong id="readingCount">0</strong><span>Okumaya devam ettiklerim</span></div>
+            <div class="stat"><strong id="noteCount">0</strong><span>Kaydettiğim not</span></div>
+          </div>
+          <div class="panel"><div class="toolbar"><h3>Son eklediğim kitaplar</h3><button class="secondary" data-goto="books">Tüm kitaplar</button></div><div id="recentBooks" class="booklist"></div></div>
+          <div class="panel"><h3>Son notlarım</h3><div id="recentNotes"></div></div>
+        </section>
+        <section id="page-books" class="page hidden">
+          <div class="toolbar"><div><h2 style="margin:0">Kitaplığım</h2><span class="muted small">Okuduğun ve okumak istediğin kitaplar</span></div><button data-goto="add">+ Kitap ekle</button></div>
+          <div class="toolbar"><input id="bookSearch" placeholder="Kitap veya yazar ara..."><select id="bookFilter" style="max-width:190px"><option value="all">Tüm kitaplar</option><option value="reading">Okuyorum</option><option value="planned">Okunacak</option><option value="finished">Tamamlandı</option></select></div>
+          <div id="bookList" class="booklist"></div>
+        </section>
+        <section id="page-add" class="page hidden">
+          <div class="panel"><h2 id="bookFormTitle" style="margin-top:0">Yeni kitap ekle</h2>
+            <form id="bookForm"><div class="formgrid">
+              <div class="full"><label>Kitap adı *</label><input id="bookTitle" required placeholder="Kitabın adı"></div>
+              <div><label>Yazar</label><input id="bookAuthor" placeholder="Yazar adı"></div>
+              <div><label>Kitap türü</label><select id="bookGenre"><option>Genel</option><option>Kişisel gelişim</option><option>Roman / Edebiyat</option><option>Psikoloji</option><option>Tarih</option><option>Bilim</option><option>Eğitim / Öğretmenlik</option><option>Felsefe</option><option>Biyografi</option><option>Diğer</option></select></div>
+              <div><label>Okuma durumu</label><select id="bookStatus"><option value="planned">Okunacak</option><option value="reading">Okuyorum</option><option value="finished">Tamamlandı</option></select></div>
+              <div><label>Toplam sayfa</label><input id="bookPages" type="number" min="0" placeholder="Örn. 280"></div>
+              <div><label>Şu anki sayfa</label><input id="bookCurrent" type="number" min="0" placeholder="Örn. 45"></div>
+              <div><label>Başlama tarihi</label><input id="bookStart" type="date"></div>
+              <div><label>Bitirme tarihi</label><input id="bookEnd" type="date"></div>
+              <div class="full"><label>Bu kitabı neden okumak istiyorum?</label><textarea id="bookReason" placeholder="Beklentilerin, hedeflerin..."></textarea></div>
+            </div><div class="actions"><button type="submit">Kaydet</button><button type="button" class="secondary" id="clearBookForm">Formu temizle</button></div><p id="bookSaveMsg" class="success"></p></form>
+          </div>
+        </section>
+        <section id="page-detail" class="page hidden">
+          <div class="toolbar"><button class="secondary" id="backBooks">← Kitaplığa dön</button><span class="pill">KİTAP DETAYI</span></div>
+          <div class="panel"><div class="toolbar"><div><h2 id="detailTitle" style="margin:0"></h2><div id="detailMeta" class="muted"></div></div><button id="editBookBtn" class="secondary">Kitabı düzenle</button></div>
+            <div class="progress"><i id="detailProgress" style="width:0%"></i></div><div id="detailProgressText" class="small muted"></div>
+            <div class="grid2" style="margin-top:18px"><div><label>Okuma durumu</label><select id="detailStatus"><option value="planned">Okunacak</option><option value="reading">Okuyorum</option><option value="finished">Tamamlandı</option></select></div><div><label>Şu anki sayfa</label><input id="detailCurrent" type="number" min="0"></div></div>
+            <div class="actions"><button id="saveProgress">İlerlemeyi kaydet</button></div>
+            <div class="notice">Kitap ve notlarında silme işlemi bulunmaz. Yanlışlıkla değiştirmemek için kayıt öncesi bilgilerini kontrol et.</div>
+          </div>
+          <div class="panel"><h3>Bu kitaba not ekle</h3><form id="noteForm">
+            <div class="formgrid"><div><label>Not türü</label><select id="noteType"><option value="Fikir">💡 Önemli fikir</option><option value="Alıntı">⭐ Alıntı</option><option value="Yorum">🧠 Kendi yorumum</option><option value="Soru">❓ Sorum</option><option value="Uygulama">🎯 Hayatıma uygulayacağım</option><option value="Meslek">👨‍🏫 Mesleki çıkarım</option></select></div><div><label>Sayfa numarası</label><input id="notePage" type="number" min="0" placeholder="Örn. 42"></div><div class="full"><label>Başlık</label><input id="noteHeading" placeholder="Bu notun kısa başlığı"></div><div class="full"><label>Notun</label><textarea id="noteBody" required placeholder="Kendi cümlelerinle yaz..."></textarea></div><div class="full"><label>Bende uyandırdığı düşünce / uygulama</label><textarea id="noteReflection" placeholder="Bu fikir neden önemli? Nasıl kullanabilirim?"></textarea></div></div>
+            <div class="actions"><button type="submit">Notu kaydet</button></div><p id="noteSaveMsg" class="success"></p>
+          </form></div>
+          <div class="panel"><h3>Kitap notlarım</h3><div id="detailNotes"></div></div>
+          <div class="panel"><h3>Kitap sonu değerlendirmem</h3><label>Kitabın ana fikri</label><textarea id="summaryMain" placeholder="Bu kitap temel olarak ne anlatıyor?"></textarea><label>En önemli çıkarımlarım</label><textarea id="summaryLessons" placeholder="Öğrendiğin en önemli şeyler..."></textarea><label>Genel değerlendirmem</label><textarea id="summaryReview" placeholder="Kitap hakkındaki kişisel değerlendirmen..."></textarea><button id="saveSummary" style="margin-top:12px">Değerlendirmeyi kaydet</button><p id="summaryMsg" class="success"></p></div>
+        </section>
+        <section id="page-notes" class="page hidden">
+          <div class="toolbar"><div><h2 style="margin:0">Notlarım</h2><span class="muted small">Bütün kitaplarından biriktirdiğin fikirler</span></div><input id="noteSearch" placeholder="Notlarda ara..."></div><div id="allNotes"></div>
+        </section>
+        <section id="page-backup" class="page hidden">
+          <div class="panel"><h2 style="margin-top:0">Verilerimi koru</h2><p>Kitapların ve notların bu tarayıcıda saklanır. Tarayıcı verileri silinirse veya cihaz değiştirirsen yedek dosyanı kullanarak verilerini geri yükleyebilirsin.</p>
+            <div class="notice"><strong>Önemli:</strong> Bu uygulama çevrimdışı ve yerel çalışır. Kayıt olmak, internet üzerinden bulut hesabı oluşturmaz. Şifre de bu cihazdaki tarayıcıda saklanır. Güvenlik ve kalıcılık için yedek dosyanı güvenli bir yerde tut.</div>
+            <h3>Yedek oluştur</h3><p class="muted small">Tüm kitaplarını, notlarını ve değerlendirmelerini JSON dosyası olarak indir.</p><button id="exportBtn">⬇ Yedeğimi indir</button>
+            <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
+            <h3>Yedekten geri yükle</h3><p class="muted small">Daha önce indirdiğin Kendi Kütüphanem yedek dosyasını seç. Var olan verilerin üzerine yazılmaz; birleştirilir.</p><input id="importFile" type="file" accept=".json,application/json" style="margin:10px 0"><button id="importBtn" class="secondary">Yedeği içe aktar</button><p id="backupMsg" class="success"></p>
+            <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
+            <h3>Veri güvenliği hatırlatması</h3><p class="muted small">Uygulamayı aynı tarayıcıda kullan. Tarayıcı geçmişini temizlerken site verilerini temizleme. Haftada bir yedek indirip başka bir klasörde veya bulut depolama alanında sakla.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+    <div class="footer">Kendi Kütüphanem · Kişisel okuma arşivin · Verilerini düzenli yedeklemeyi unutma.</div>
+  </div>
+</div>
+<script>
+(()=> {
+const KEY='kendiKutuphane_v1';
+let db=loadDB(), user=null, page='dashboard', activeBook=null, editingId=null, authMode='login';
+function loadDB(){try{return JSON.parse(localStorage.getItem(KEY))||{users:[]}}catch(e){return {users:[]}}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(db))}
+function uid(){return Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,9)}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function current(){return db.users.find(u=>u.id===user)}
+function books(){return current()?.books||[]}
+function notes(){return current()?.notes||[]}
+function statusText(s){return s==='reading'?'Okuyorum':s==='finished'?'Tamamlandı':'Okunacak'}
+function showAuth(){document.getElementById('authView').classList.remove('hidden');document.getElementById('appView').classList.add('hidden')}
+function showApp(){document.getElementById('authView').classList.add('hidden');document.getElementById('appView').classList.remove('hidden');document.getElementById('userLabel').textContent=current().name||current().username;document.getElementById('hello').textContent='Merhaba, '+(current().name||current().username)+'!';go('dashboard')}
+function setAuthMode(m){authMode=m;document.getElementById('loginTab').classList.toggle('selected',m==='login');document.getElementById('registerTab').classList.toggle('selected',m==='register');document.getElementById('nameField').classList.toggle('hidden',m!=='register');document.getElementById('authSubmit').textContent=m==='register'?'Hesap oluştur':'Giriş yap';document.getElementById('authMessage').textContent=''}
+document.getElementById('loginTab').onclick=()=>setAuthMode('login');document.getElementById('registerTab').onclick=()=>setAuthMode('register');
+document.getElementById('authForm').onsubmit=e=>{e.preventDefault();let un=document.getElementById('username').value.trim().toLowerCase(),pw=document.getElementById('password').value,msg=document.getElementById('authMessage');if(!un||!pw)return;
+if(authMode==='register'){if(db.users.some(u=>u.username===un)){msg.textContent='Bu kullanıcı adı zaten kullanılıyor.';return}let u={id:uid(),username:un,password:pw,name:document.getElementById('displayName').value.trim()||un,books:[],notes:[]};db.users.push(u);persist();user=u.id;showApp()}
+else{let u=db.users.find(x=>x.username===un&&x.password===pw);if(!u){msg.textContent='Kullanıcı adı veya şifre hatalı.';return}user=u.id;showApp()}};
+document.getElementById('logoutBtn').onclick=()=>{user=null;showAuth()};
+function go(p){page=p;document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));let el=document.getElementById('page-'+p);if(el)el.classList.remove('hidden');document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.page===p));if(p==='dashboard')renderDashboard();if(p==='books')renderBooks();if(p==='notes')renderAllNotes();if(p==='add'&&!editingId)resetBookForm()}
+document.querySelectorAll('.navbtn').forEach(b=>b.onclick=()=>go(b.dataset.page));document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>go(b.dataset.goto));
+function bookCard(b){let pct=b.pages?Math.min(100,Math.round((Number(b.current)||0)/Number(b.pages)*100)):0;return `<article class="book" data-book="${esc(b.id)}"><div class="cover">📘</div><h4>${esc(b.title)}</h4><div class="muted small">${esc(b.author||'Yazar belirtilmedi')}</div><span class="tag">${esc(b.genre||'Genel')}</span><span class="tag">${statusText(b.status)}</span><div class="progress"><i style="width:${pct}%"></i></div><div class="small muted">${b.pages?`${Number(b.current)||0} / ${b.pages} sayfa · %${pct}`:'Sayfa bilgisi eklenmedi'}</div></article>`}
+function bindCards(root){root.querySelectorAll('[data-book]').forEach(el=>el.onclick=()=>openBook(el.dataset.book))}
+function renderDashboard(){document.getElementById('bookCount').textContent=books().length;document.getElementById('readingCount').textContent=books().filter(b=>b.status==='reading').length;document.getElementById('noteCount').textContent=notes().length;let rb=[...books()].slice(-4).reverse(),box=document.getElementById('recentBooks');box.innerHTML=rb.length?rb.map(bookCard).join(''):'<div class="empty">Henüz kitap eklemedin. İlk kitabını ekleyerek başlayabilirsin. 📚</div>';bindCards(box);let rn=[...notes()].slice(-4).reverse();document.getElementById('recentNotes').innerHTML=rn.length?rn.map(noteHTML).join(''):'<div class="empty">Henüz notun yok.</div>'}
+function renderBooks(){let q=document.getElementById('bookSearch').value.toLowerCase(),f=document.getElementById('bookFilter').value;let arr=books().filter(b=>(b.title+' '+(b.author||'')).toLowerCase().includes(q)&&(f==='all'||b.status===f));let el=document.getElementById('bookList');el.innerHTML=arr.length?arr.map(bookCard).join(''):'<div class="empty">Bu aramada kitap bulunamadı.</div>';bindCards(el)}
+document.getElementById('bookSearch').oninput=renderBooks;document.getElementById('bookFilter').onchange=renderBooks;
+function resetBookForm(){editingId=null;document.getElementById('bookForm').reset();document.getElementById('bookFormTitle').textContent='Yeni kitap ekle';document.getElementById('bookSaveMsg').textContent=''}
+document.getElementById('clearBookForm').onclick=resetBookForm;
+document.getElementById('bookForm').onsubmit=e=>{e.preventDefault();let b={title:document.getElementById('bookTitle').value.trim(),author:document.getElementById('bookAuthor').value.trim(),genre:document.getElementById('bookGenre').value,status:document.getElementById('bookStatus').value,pages:Number(document.getElementById('bookPages').value)||0,current:Number(document.getElementById('bookCurrent').value)||0,start:document.getElementById('bookStart').value,end:document.getElementById('bookEnd').value,reason:document.getElementById('bookReason').value};if(b.pages&&b.current>b.pages){alert('Şu anki sayfa toplam sayfadan büyük olamaz.');return}if(editingId){let old=books().find(x=>x.id===editingId);Object.assign(old,b)}else{b.id=uid();b.created=new Date().toISOString();books().push(b)}persist();document.getElementById('bookSaveMsg').textContent='Kitap kaydedildi.';let id=editingId;resetBookForm();if(id){openBook(id);return}go('books')};
+function openBook(id){activeBook=id;let b=books().find(x=>x.id===id);if(!b)return;go('detail');document.getElementById('detailTitle').textContent=b.title;document.getElementById('detailMeta').textContent=[b.author,b.genre].filter(Boolean).join(' · ');document.getElementById('detailStatus').value=b.status;document.getElementById('detailCurrent').value=b.current||0;let pct=b.pages?Math.min(100,Math.round((Number(b.current)||0)/b.pages*100)):0;document.getElementById('detailProgress').style.width=pct+'%';document.getElementById('detailProgressText').textContent=b.pages?`${b.current||0} / ${b.pages} sayfa · %${pct}`:'Toplam sayfa bilgisi girilmedi';document.getElementById('summaryMain').value=b.summaryMain||'';document.getElementById('summaryLessons').value=b.summaryLessons||'';document.getElementById('summaryReview').value=b.summaryReview||'';renderDetailNotes()}
+document.getElementById('backBooks').onclick=()=>go('books');
+document.getElementById('editBookBtn').onclick=()=>{let b=books().find(x=>x.id===activeBook);if(!b)return;editingId=b.id;go('add');document.getElementById('bookFormTitle').textContent='Kitabı düzenle';for(let [id,val] of Object.entries({bookTitle:b.title,bookAuthor:b.author,bookGenre:b.genre,bookStatus:b.status,bookPages:b.pages||'',bookCurrent:b.current||'',bookStart:b.start||'',bookEnd:b.end||'',bookReason:b.reason||''}))document.getElementById(id).value=val};
+document.getElementById('saveProgress').onclick=()=>{let b=books().find(x=>x.id===activeBook);if(!b)return;let c=Number(document.getElementById('detailCurrent').value)||0;if(b.pages&&c>b.pages){alert('Şu anki sayfa toplam sayfadan büyük olamaz.');return}b.current=c;b.status=document.getElementById('detailStatus').value;if(b.status==='finished'&&b.pages)b.current=b.pages;persist();openBook(activeBook)};
+document.getElementById('noteForm').onsubmit=e=>{e.preventDefault();let body=document.getElementById('noteBody').value.trim();if(!body)return;notes().push({id:uid(),bookId:activeBook,type:document.getElementById('noteType').value,page:document.getElementById('notePage').value,heading:document.getElementById('noteHeading').value.trim(),body,reflection:document.getElementById('noteReflection').value.trim(),date:new Date().toISOString()});persist();document.getElementById('noteForm').reset();document.getElementById('noteSaveMsg').textContent='Notun güvenle bu tarayıcıya kaydedildi.';renderDetailNotes();renderDashboard()};
+function noteHTML(n){let b=books().find(x=>x.id===n.bookId);return `<div class="noteitem"><h4>${esc(n.heading||n.type)} <span class="tag">${esc(n.type)}</span></h4><div class="small muted">${esc(b?.title||'Kitap bilgisi bulunamadı')}${n.page?' · Sayfa '+esc(n.page):''}</div><p style="margin:7px 0">${esc(n.body).replace(/\n/g,'<br>')}</p>${n.reflection?`<p class="muted small"><strong>Kişisel düşüncem:</strong> ${esc(n.reflection)}</p>`:''}<div class="small muted">${new Date(n.date).toLocaleDateString('tr-TR')}</div></div>`}
+function renderDetailNotes(){let arr=notes().filter(n=>n.bookId===activeBook).slice().reverse();document.getElementById('detailNotes').innerHTML=arr.length?arr.map(noteHTML).join(''):'<div class="empty">Bu kitap için henüz not eklemedin.</div>'}
+document.getElementById('saveSummary').onclick=()=>{let b=books().find(x=>x.id===activeBook);if(!b)return;b.summaryMain=document.getElementById('summaryMain').value;b.summaryLessons=document.getElementById('summaryLessons').value;b.summaryReview=document.getElementById('summaryReview').value;persist();document.getElementById('summaryMsg').textContent='Kitap değerlendirmesi kaydedildi.'};
+function renderAllNotes(){let q=document.getElementById('noteSearch').value.toLowerCase(),arr=notes().filter(n=>(n.heading+' '+n.body+' '+n.reflection+' '+n.type).toLowerCase().includes(q)).slice().reverse();document.getElementById('allNotes').innerHTML=arr.length?arr.map(noteHTML).join(''):'<div class="empty">Aramana uygun not bulunamadı.</div>'}
+document.getElementById('noteSearch').oninput=renderAllNotes;
+document.getElementById('exportBtn').onclick=()=>{let payload={app:'Kendi Kütüphanem',version:1,exportedAt:new Date().toISOString(),user:current()};let blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download='kendi-kutuphanem-yedek-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(url);document.getElementById('backupMsg').textContent='Yedek dosyan indirildi. Güvenli bir yerde sakla.'};
+document.getElementById('importBtn').onclick=()=>{let file=document.getElementById('importFile').files[0],msg=document.getElementById('backupMsg');if(!file){msg.textContent='Önce bir yedek dosyası seç.';return}let r=new FileReader();r.onload=()=>{try{let data=JSON.parse(r.result),src=data.user;if(!src||!Array.isArray(src.books)||!Array.isArray(src.notes))throw Error('Dosya biçimi geçersiz');let u=current();let bset=new Set(u.books.map(x=>x.id)),nset=new Set(u.notes.map(x=>x.id));src.books.forEach(b=>{if(!bset.has(b.id))u.books.push(b)});src.notes.forEach(n=>{if(!nset.has(n.id))u.notes.push(n)});persist();msg.textContent='Yedek başarıyla birleştirildi. Mevcut kayıtların korunuldu.';renderDashboard()}catch(e){msg.textContent='Yedek açılamadı. Doğru dosyayı seçtiğinden emin ol.'}};r.readAsText(file)};
+if(localStorage.getItem(KEY)){/* local data remains available on this browser */}
+})();
+</script>
+</body>
+</html>
